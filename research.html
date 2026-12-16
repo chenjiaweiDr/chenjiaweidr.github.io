@@ -24,8 +24,8 @@
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="research.html" class="active">Research</a></li>
-                <li><a href="grantsmanship.html">Grantsmanship</a></li>
                 <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="grantsmanship.html">Grantsmanship</a></li>
                 <li><a href="publications.html">Publications</a></li>
                 <li><a href="photos.html">Photos</a></li>
                 <li><a href="CV_Jiawei_Chen.pdf" target="_blank">CV</a></li>
@@ -249,50 +249,54 @@
 
 
             <!-- ============================================================
-                 PROJECT 4 — JAX-solver
+                 PROJECT 4 — NekJAX (differentiable spectral-element solver on GPUs)
                  ============================================================ -->
             <div class="research-project">
                 <div class="research-project-header">
                     <span class="research-project-num">04</span>
                     <h2 class="research-project-title">
-                        JAX-solver: A Differentiable Flow Solver
+                        NekJAX: A JAX-Based Differentiable Spectral-Element Solver on GPUs
                     </h2>
                 </div>
 
                 <div class="research-project-meta">
-                    <span class="research-tag research-tag-wip">Work in Progress</span>
+                    <span class="research-tag research-tag-wip">Paper to Be Submitted</span>
                 </div>
 
                 <p class="research-description">
-                    <span class="highlight-blue">JAX is an open-source Python library</span> for accelerator-oriented array 
-                    computation and program transformation, originally developed by Google. It combines automatic 
-                    differentiation of native Python and NumPy code&mdash;via <span class="highlight-blue"><code>jax.grad</code></span>, which can differentiate 
-                    through loops, branches, recursion, and closures, and can take derivatives of derivatives of 
-                    derivatives&mdash;with just-in-time compilation to XLA via <span class="highlight-blue"><code>jax.jit</code></span>, letting functions be 
-                    compiled end-to-end for CPUs, GPUs, and TPUs. Its <span class="highlight-blue"><code>jax.vmap</code></span> transform automatically 
-                    vectorizes code written for a single example across a batch, so these composable transformations 
-                    (grad, jit, vmap) can be combined arbitrarily to build efficient, differentiable numerical pipelines. 
-                    I am currently developing a differentiable computational fluid dynamics solver built on JAX, 
-                    aimed at enabling gradient-based optimization and machine-learning-augmented turbulence modeling 
-                    directly within the flow solver. The examples below show two flow cases computed with the solver 
-                    in its current stage of development. <span class="highlight-blue">As this work is still in progress and has not yet been published, 
-                    further methodological details are withheld for now</span>.
+                    Most existing differentiable flow solvers rely on low-order finite-volume or finite-difference discretizations,
+                    or on Fourier methods, and handle complex geometries with unstructured meshes or immersed boundaries.
+                    I am developing <span class="highlight-blue">NekJAX</span>, a differentiable GPU solver for the incompressible
+                    Navier&ndash;Stokes equations written in JAX. To our knowledge, it is the
+                    <span class="highlight-blue">first spectral-element solver written in an automatic-differentiation framework</span>.
+                    It uses a high-order spectral-element method on curved, body-fitted hexahedral meshes and runs in parallel on
+                    <span class="highlight-blue">multiple GPUs</span>. The complete time step, including the subgrid-scale and wall
+                    models, is differentiable in both forward and reverse mode, and reverse-mode gradients through turbulent
+                    wall-modeled LES agree with finite differences to about ten significant digits. The solver has been validated by
+                    large-eddy simulations with several subgrid-scale models and wall-modeled LES, including separated flow over the
+                    periodic hill, the transitional SD7003 airfoil, and an
+                    <span class="highlight-blue">iced airfoil at a high Reynolds number (<em>Re<sub>c</sub></em> = 3.5&times;10<sup>6</sup>)</span>.
+                    Differentiability also enables turbulence models to be trained <em>a posteriori</em> directly through the LES:
+                    a neural-network wall model trained this way further reduces the skin-friction error of its <em>a priori</em>
+                    counterpart, including at Reynolds numbers above the training value. NekJAX will be released as open source.
+                    <span class="highlight-blue">The paper is to be submitted soon</span>; the examples below show two canonical
+                    cases computed with the solver.
                 </p>
 
                 <div class="research-figures cols-2" style="margin-top:20px;">
                     <div class="research-figure">
                         <div style="height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                            <img src="research/JAX-solver/jax-les-DIT.png" alt="JAX-solver decaying isotropic turbulence simulation"
+                            <img src="research/JAX-solver/jax-les-DIT.png" alt="NekJAX decaying isotropic turbulence simulation"
                                  style="max-height:100%; max-width:100%; width:auto; height:auto; border-radius:6px;">
                         </div>
-                        <p class="fig-caption">Decaying isotropic turbulence simulated with JAX-solver.</p>
+                        <p class="fig-caption">Decaying isotropic turbulence simulated with NekJAX.</p>
                     </div>
                     <div class="research-figure">
                         <div style="height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                            <img src="research/JAX-solver/jax-les-channel.png" alt="JAX-solver turbulent channel flow simulation"
+                            <img src="research/JAX-solver/jax-les-channel.png" alt="NekJAX turbulent channel flow simulation"
                                  style="max-height:100%; max-width:100%; width:auto; height:auto; border-radius:6px;">
                         </div>
-                        <p class="fig-caption">Turbulent channel flow simulated with JAX-solver.</p>
+                        <p class="fig-caption">Turbulent channel flow simulated with NekJAX.</p>
                     </div>
                 </div>
             </div>
