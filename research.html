@@ -44,11 +44,56 @@
             </p>
 
             <!-- ============================================================
-                 PROJECT 1 — PhysMiner (LLM for Physics Discovery)
+                 PROJECT 1 — Differentiable GPU solver (paper to be submitted)
                  ============================================================ -->
             <div class="research-project">
                 <div class="research-project-header">
                     <span class="research-project-num">01</span>
+                    <h2 class="research-project-title">
+                        A JAX-Based Differentiable High-Order Solver on GPUs
+                    </h2>
+                </div>
+
+                <div class="research-project-meta">
+                    <span class="research-tag research-tag-wip">Paper to Be Submitted</span>
+                </div>
+
+                <p class="research-description">
+                    I am developing a <span class="highlight-blue">differentiable, GPU-accelerated solver</span> for the incompressible
+                    Navier&ndash;Stokes equations, written in JAX. It uses a high-order discretization on body-fitted meshes and runs on
+                    <span class="highlight-blue">multiple GPUs</span>. The complete time step, including the turbulence models, is
+                    differentiable, which allows turbulence models to be trained directly through the simulation rather than only on
+                    offline data. The solver has been validated by large-eddy simulations of
+                    <span class="highlight-blue">separated flows and of airfoils at high Reynolds numbers</span>.
+                    <span class="highlight-blue">A paper describing the solver is to be submitted soon</span>; the examples below show two
+                    canonical cases computed with the solver.
+                </p>
+
+                <div class="research-figures cols-2" style="margin-top:20px;">
+                    <div class="research-figure">
+                        <div style="height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                            <img src="research/JAX-solver/jax-les-DIT.png" alt="Differentiable GPU solver: decaying isotropic turbulence simulation"
+                                 style="max-height:100%; max-width:100%; width:auto; height:auto; border-radius:6px;">
+                        </div>
+                        <p class="fig-caption">Decaying isotropic turbulence simulated with the differentiable solver.</p>
+                    </div>
+                    <div class="research-figure">
+                        <div style="height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                            <img src="research/JAX-solver/jax-les-channel.png" alt="Differentiable GPU solver: turbulent channel flow simulation"
+                                 style="max-height:100%; max-width:100%; width:auto; height:auto; border-radius:6px;">
+                        </div>
+                        <p class="fig-caption">Turbulent channel flow simulated with the differentiable solver.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ============================================================
+                 PROJECT 2 — PhysMiner (LLM for Physics Discovery)
+                 ============================================================ -->
+            <div class="research-project">
+                <div class="research-project-header">
+                    <span class="research-project-num">02</span>
                     <h2 class="research-project-title">
                         PhysMiner: Large Language Model for Physics Discovery in Turbulence
                     </h2>
@@ -108,11 +153,11 @@
 
 
             <!-- ============================================================
-                 PROJECT 2 — DEScover (Agentic AI for DES Length Scales)
+                 PROJECT 3 — DEScover (Agentic AI for DES Length Scales)
                  ============================================================ -->
             <div class="research-project">
                 <div class="research-project-header">
-                    <span class="research-project-num">02</span>
+                    <span class="research-project-num">03</span>
                     <h2 class="research-project-title">
                         DEScover: Agentic AI for Automated Discovery of Subgrid Length Scales in Detached Eddy Simulation
                     </h2>
@@ -197,11 +242,11 @@
 
 
             <!-- ============================================================
-                 PROJECT 3 — Generative Learning for Unsteady Aerodynamics
+                 PROJECT 4 — Generative Learning for Unsteady Aerodynamics
                  ============================================================ -->
             <div class="research-project">
                 <div class="research-project-header">
-                    <span class="research-project-num">03</span>
+                    <span class="research-project-num">04</span>
                     <h2 class="research-project-title">
                         Generative Learning for Unsteady Aerodynamics over Iced Airfoils
                     </h2>
@@ -244,60 +289,6 @@
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                     </iframe>
-                </div>
-            </div>
-
-
-            <!-- ============================================================
-                 PROJECT 4 — NekJAX (differentiable spectral-element solver on GPUs)
-                 ============================================================ -->
-            <div class="research-project">
-                <div class="research-project-header">
-                    <span class="research-project-num">04</span>
-                    <h2 class="research-project-title">
-                        NekJAX: A JAX-Based Differentiable Spectral-Element Solver on GPUs
-                    </h2>
-                </div>
-
-                <div class="research-project-meta">
-                    <span class="research-tag research-tag-wip">Paper to Be Submitted</span>
-                </div>
-
-                <p class="research-description">
-                    Most existing differentiable flow solvers rely on low-order finite-volume or finite-difference discretizations,
-                    or on Fourier methods, and handle complex geometries with unstructured meshes or immersed boundaries.
-                    I am developing <span class="highlight-blue">NekJAX</span>, a differentiable GPU solver for the incompressible
-                    Navier&ndash;Stokes equations written in JAX. To our knowledge, it is the
-                    <span class="highlight-blue">first spectral-element solver written in an automatic-differentiation framework</span>.
-                    It uses a high-order spectral-element method on curved, body-fitted hexahedral meshes and runs in parallel on
-                    <span class="highlight-blue">multiple GPUs</span>. The complete time step, including the subgrid-scale and wall
-                    models, is differentiable in both forward and reverse mode, and reverse-mode gradients through turbulent
-                    wall-modeled LES agree with finite differences to about ten significant digits. The solver has been validated by
-                    large-eddy simulations with several subgrid-scale models and wall-modeled LES, including separated flow over the
-                    periodic hill, the transitional SD7003 airfoil, and an
-                    <span class="highlight-blue">iced airfoil at a high Reynolds number (<em>Re<sub>c</sub></em> = 3.5&times;10<sup>6</sup>)</span>.
-                    Differentiability also enables turbulence models to be trained <em>a posteriori</em> directly through the LES:
-                    a neural-network wall model trained this way further reduces the skin-friction error of its <em>a priori</em>
-                    counterpart, including at Reynolds numbers above the training value. NekJAX will be released as open source.
-                    <span class="highlight-blue">The paper is to be submitted soon</span>; the examples below show two canonical
-                    cases computed with the solver.
-                </p>
-
-                <div class="research-figures cols-2" style="margin-top:20px;">
-                    <div class="research-figure">
-                        <div style="height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                            <img src="research/JAX-solver/jax-les-DIT.png" alt="NekJAX decaying isotropic turbulence simulation"
-                                 style="max-height:100%; max-width:100%; width:auto; height:auto; border-radius:6px;">
-                        </div>
-                        <p class="fig-caption">Decaying isotropic turbulence simulated with NekJAX.</p>
-                    </div>
-                    <div class="research-figure">
-                        <div style="height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                            <img src="research/JAX-solver/jax-les-channel.png" alt="NekJAX turbulent channel flow simulation"
-                                 style="max-height:100%; max-width:100%; width:auto; height:auto; border-radius:6px;">
-                        </div>
-                        <p class="fig-caption">Turbulent channel flow simulated with NekJAX.</p>
-                    </div>
                 </div>
             </div>
 
